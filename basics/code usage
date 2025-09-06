@@ -1,0 +1,22 @@
+import os
+# List all files in the dataset directory
+files = os.listdir(path)
+print(files)
+
+
+
+# Install kagglehub library
+!pip install kagglehub
+# Import the kagglehub library
+import kagglehub
+# Download the latest version of the dataset
+path = kagglehub.dataset_download("ninzaami/loan-predication")
+print("Path to dataset files:", path)
+
+# Load the dataset into a Pandas DataFrame
+import pandas as pd
+# Example: Assuming the dataset is a CSV file, read it into a DataFrame
+df = pd.read_csv(f"{path}/filename.csv")
+# Display the first few rows of the dataset
+df.head()
+

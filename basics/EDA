@@ -1,0 +1,146 @@
+import warnings
+warnings.filterwarnings('ignore')
+
+
+data.columns = data.columns.str.strip()
+data.shape
+data.head()
+data.tail()
+data.columns
+data.copy()
+data.info()
+df.nunique()   -->number of unique elements in our dataset
+df.describe()
+
+isnull()
+notnull()
+dropna()
+fillna()
+replace()
+interpolate()
+
+
+data = df.drop_duplicates(subset ="Species",)
+df.value_counts("Species")
+
+.mode().values[0]
+.replace(np.nan, mode)
+df['Gender'].value_counts(normalize=True) * 100
+------------------------------------------------------------
+##### only shows null value
+null_count=df.isnull().sum()
+null_count[null_count>0]
+______________________________________________________________
+data .isnull()
+data.isnull().sum()
+data['name'].str.replace(r'/w','')            [eg...kimi$6  to kimi]
+data['name'].str.replace(r'/w','',replace=True)
+
+data['age'].str.extract(r'(\d+)')  [eg 35 year,75-yr,  to 35,75]
+
+data['age'].fillna(np.mean(pd.to_numeric(data['age'])    [eg.35,nan,45  to 35,40,45]
+data[location].fillna(data['Location'].mode())           [eg.chennai,madu,madu ,nan  to chennai.madu,madu,madu]
+
+data[1:6:2]
+data[::-1]
+
+
+
+Pandas dataframe.corr() is used to find the pairwise correlation of all columns in the dataframe
+data.select_dtypes(include=['number']).corr(method='pearson')
+
+
+
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+# fit and transform the "Senior Management" column with LabelEncoder
+df['Gender'] = le.fit_transform(df['Gender'])
+
+
+
+
+
+scaler = StandardScaler() 
+scaled_data = scaler.fit_transform(df) 
+
+df_normalized=pd.DataFrame(data=x_scaled,columns=x.columns)
+df_normalized['Outcome']=y
+
+
+
+
+pca = PCA(n_components=2) 
+principal_components = pca.fit_transform(scaled_data)
+pc_df = pd.DataFrame(data=principal_components, columns=['PC1', 'PC2']
+
+
+-------------------------------------------------------------------------------
+df['Loan_Status'].value_counts().plot(kind='bar')
+df['Loan_ID'].nunique()
+df['Loan_Status'].value_counts()
+
+df['Loan_Status'].value_counts(dropna=False,normalize=True)
+this parameter ensures that NaN (missing) values are also counted. If it were set to True, NaN values would be ignored.
+This parameter normalizes the counts, meaning it converts the counts to proportions (percentages of the total). So instead of giving you the number of occurrences, it gives you the relative frequency of each unique value.
+
+df['Loan_Status'].value_counts(dropna=False,normalize=True).map("{:2%}".format)
+.map("{:2%}".format): This uses the map function to format the proportions as percentages.
+"{:2%}".format: This is a string formatting operation that converts the proportions to a percentage format (e.g., 0.65 becomes 65.00%).
+
+
+df.select_dtypes(include='object')
+df.select_dtypes(include='object').columns
+select_dtypes(include='object'): This method is used to select columns with data types specified in the include parameter. Here, include='object' means you're selecting columns with the data type object. In pandas, object typically represents strings (text data) but can also include mixed types.
+df.select_dtypes(include='object').columns.to_list() /df.select_dtypes(include='O').columns.to_list()
+
+x=df.select_dtypes(include='O').columns.to_list()
+print(x)
+
+df['Loan_Amount_Term'].dropna().unique()
+
+categorical_cols=df.select_dtypes(include='object').columns.to_list()
+categorical_cols.remove("Loan_ID")
+categorical_cols=categorical_cols + ['Loan_Amount_Term','Credit_History']
+
+### for selecting numerical from dataframe
+numerical_cols=df.select_dtypes(include='number').columns.to_list()
+
+__________________________________________________________________
+n=numerical_cols.copy()
+
+q1= df[n].quantile(0.25)
+q3= df[n].quantile(0.75)
+iqr=q3-q1
+
+df[n]=df[n][(df[n]>=q1-1.5*iqr) & (df[n]<=q3+1.5*iqr)]
+__________________________________________________________________
+# Define the function without using `inplace`
+def fillna_mode(col_name):
+    df[col_name] = df[col_name].fillna(df[col_name].mode()[0])
+
+# Apply the function to columns with null values
+for col in null_cols:
+    fillna_mode(col)
+
+df['LoanAmount'] = df['LoanAmount'].fillna(df['LoanAmount'].median())
+n=numerical_cols.copy()
+
+q1= df[n].quantile(0.25)
+q3= df[n].quantile(0.75)
+iqr=q3-q1
+df[n]=df[n][(df[n]>=q1-1.5*iqr) & (df[n]<=q3+1.5*iqr)]
+----
+square root transformation to treat skewes data
+def sqrt_transform(col_name):
+      df[col_name]=np.sqrt(df[col_name])
+for col in numerical_cols:
+    sqrt_transform(col)
+df['LoanAmount'].plot.kde()
+
+__________________________________________________________________
+Use LabelEncoder for single-column transformations, or OrdinalEncoder for multi-column transformations, depending on your use case.
+
+
+
+
+

@@ -1,0 +1,50 @@
+cd D:\App\vscode1  ---> for navigation for required folder used cd
+mkdir foldername ---> to create folder
+
+FOR FLASK
+---------
+
+in flask python -->to create database sqlalchemy
+type--> python
+      from app import db,app
+      app.app_context().push()
+      db.create_all()
+# here app was python file 
+
+# Your index.html file should be inside a templates folder.
+
+
+To start a Django app, you'll need to follow a few steps. Here's a step-by-step guide to help you out:
+
+Install Django: If you haven't installed Django yet, you can do so using pip:
+
+bash
+pip install django
+Create a Django Project: Once Django is installed, you can create a new project using the django-admin command:
+
+bash
+django-admin startproject myproject
+Replace myproject with the name you want for your project.
+
+Navigate to Your Project Directory: Change directory to your new project folder:
+
+bash
+cd myproject
+Start a New Django App: Within your project, create a new app using the manage.py script:
+
+bash
+python manage.py startapp myapp
+Replace myapp with the name you want for your app.
+
+Include the App in Your Project: Open the settings.py file in your project directory and add your new app to the INSTALLED_APPS list:
+
+python
+INSTALLED_APPS = [
+    ...
+    'myapp',
+]
+Run the Development Server: To start the development server, use the following command:
+
+bash
+python manage.py runserver
+Your Django app should now be up and running! You can access it by navigating to http://127.0.0.1:8000/ in your web browser.

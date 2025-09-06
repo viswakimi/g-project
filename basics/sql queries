@@ -1,0 +1,8 @@
+query = """ select distinct customer_city from customers """
+
+cur.execute(query)
+
+data = cur.fetchall()
+
+df = pd.DataFrame(data)
+df.head()

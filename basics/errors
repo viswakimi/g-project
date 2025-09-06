@@ -1,0 +1,18 @@
+SyntaxWarning: invalid escape sequence message is due to the backslashes (\) in your file path string being interpreted as escape sequences in Python. For example, \C in 'D:\C\downloads1\ecommerce' is being misinterpreted as an invalid escape sequence.
+
+Solutions to Fix the Warning
+Use Raw String Literal: Add an r before the string to make it a raw string, which tells Python to treat backslashes as literal characters:
+
+python
+Copy code
+folder_path = r'D:\C\downloads1\ecommerce'
+Escape the Backslashes: Double each backslash so Python does not treat them as escape sequences:
+
+python
+Copy code
+folder_path = 'D:\\C\\downloads1\\ecommerce'
+Use Forward Slashes: Python also accepts forward slashes as path separators on Windows:
+
+python
+Copy code
+folder_path = 'D:/C/downloads1/ecommerce'

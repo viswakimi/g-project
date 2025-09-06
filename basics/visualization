@@ -1,0 +1,26 @@
+df.corr()
+sns.heatmap(df.corr(),annot=True)
+
+----------------------------------------
+fig, axes = plt.subplots(nrows=3, ncols=3, figsize=(20, 15))
+for col, subplot in zip(categorical_cols, axes.flatten()):
+    sns.countplot(x=df[col], ax=subplot, palette='viridis',hue=df[col]).bar_label(subplot.containers[0])
+plt.tight_layout()
+plt.show()
+----------------------------------
+fig, axes = plt.subplots(nrows=3, ncols=3, figsize=(10, 5))
+for index,col in enumerate(numerical_cols):
+    sns.histplot(df[col], ax=axes.flatten()[index], kde=True)
+------------------------------
+df.groupby('Property_Area').Education.value_counts().plot.pie(autopct='%.2f')
+--------
+pd.crosstab(df['Self_Employed'],df['Credit_History']).plot.bar()
+---------
+plt.scatter(df['ApplicantIncome'],df['LoanAmount'])
+sns.lineplot(x=df['Loan_Amount_Term'],y=df['LoanAmount'],hue=df['Loan_Status'],errorbar=None)
+df.groupby('Loan_Amount_Term').LoanAmount.mean().plot()
+----------
+fig,axes=plt.subplots(ncols=3,figsize=(10,5))
+for index,col in enumerate(numerical_cols):
+    sns.boxplot(y=df['Loan_Status'],x=df[col],ax=axes[index])
+----------------

@@ -1,0 +1,31 @@
+import mysql.connector
+import pandas as pd
+import streamlit as st
+
+# Database connection parameters
+host = 'your_host'
+user = 'your_username'
+password = 'your_password'
+database = 'your_database'
+
+# Function to retrieve data from MySQL
+def get_data():
+    conn = mysql.connector.connect(
+        host=host,
+        user=user,
+        password=password,
+        database=database
+    )
+    query = "SELECT * FROM your_table"
+    df = pd.read_sql(query, conn)
+    conn.close()
+    return df
+
+# Streamlit app
+st.title('MySQL Data Viewer')
+
+# Retrieve and display data
+df = get_data()
+st.write(df)
+
+# You can add more Streamlit elements below as needed

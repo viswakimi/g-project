@@ -1,0 +1,22 @@
+def__init__  ->constructor purpose .....setup function for any object you create from a class. It helps define and initialize the properties of an object when it is created.class like a blueprint for a house. The __init__ function is like the constructor who builds the house based on that blueprint.
+
+Blueprint (Class):
+Defines what properties (name and age) and methods the object will have.
+
+Constructor (Builder):
+The __init__ function is called automatically when a new object is created, setting up the properties of the object based on the provided values.
+
+New House (Object):
+Creating a new object from the Person class: Person("Alice", 30). This is like building a new house using the blueprint.
+
+Using the House (Accessing Properties):
+Accessing the properties of the object: person1.name and person1.age
+
+The return statement is used inside a function to exit it and pass back a value. This allows you to get results from functions and use them elsewhere in your code.
+def is used to define a function.
+function_name is the name you give to your function.
+parameters are the inputs your function can take.
+return value is the result that the function sends back.
+[[[[[[[[def add_numbers(a, b):
+    result = a + b
+    return result]]]]]]]
